@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0b0d12;
+  --color-surface: #12151c;
+  --color-surface-hover: #181c26;
+  --color-border: #232733;
+  --color-text: #e4e6eb;
+  --color-text-muted: #9aa1b1;
+  --color-accent: #5eead4;
+  --color-accent-strong: #2dd4bf;
+
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/*
+  System font stack on purpose: zero network requests for typography means no
+  render-blocking font download, no flash of invisible/unstyled text, and no
+  layout shift while a web font swaps in. Every OS already ships a good
+  default — this trades a small amount of typographic personality for a
+  measurable, guaranteed win on first paint.
+*/
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+/*
+  Fixed, low-opacity glow behind the whole page — big enough to read as
+  atmosphere rather than a shape, and fixed so it doesn't repeat or shift as
+  sections scroll past. Keeps the single-accent-color rule (teal only) while
+  giving the flat dark background some depth.
+*/
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 30%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 60%);
+}
+
+/* Respect users who've asked for less motion at the OS level. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* One consistent, visible focus style for keyboard users across the site. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
